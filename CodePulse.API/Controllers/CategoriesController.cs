@@ -23,7 +23,7 @@ namespace CodePulse.API.Controllers
 
 
         [HttpPost]
-        //[Authorize(Roles = "Writer")]
+        [Authorize(Roles = "Writer")]
         public async Task<IActionResult> CreateCategory(CreateCategoryRequestDto request)
         {
             //Map DTO to Domain Model
@@ -47,6 +47,7 @@ namespace CodePulse.API.Controllers
 
         //Get: /api/categories
         [HttpGet]
+      
 
         public async Task<IActionResult> GetAllCategories()
         {
@@ -94,7 +95,7 @@ namespace CodePulse.API.Controllers
 
         [HttpPut]
         [Route("{id:Guid}")]
-        //[Authorize(Roles = "Writer")]
+        [Authorize(Roles = "Writer")]
 
         public async Task<IActionResult> EditCategory([FromRoute] Guid id, UpdateCategoryRequestDto request)
         {
@@ -124,7 +125,7 @@ namespace CodePulse.API.Controllers
 
         [HttpDelete]
         [Route("{id:Guid}")]
-        //[Authorize(Roles = "Writer")]
+        [Authorize(Roles = "Writer")]
 
         public async Task<IActionResult> DeleteCategory([FromRoute] Guid id)
         {
